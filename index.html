@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pour toi, Rakia ❤️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-glow bg-glow-1"></div>
+  <div class="bg-glow bg-glow-2"></div>
+  <div class="hearts-container" id="heartsContainer" aria-hidden="true"></div>
+
+  <main class="container">
+    <header class="hero">
+      <span class="badge">Men 9albi lik ❤️</span>
+      <h1>Rakia</h1>
+      <p class="subtitle">Nti denyti lkol, ou nfas li ntnafs fih</p>
+    </header>
+
+    <section class="video-card">
+      <div class="video-wrapper">
+        <video controls playsinline preload="metadata">
+          <source src="video.mp4" type="video/mp4" />
+          Votre navigateur ne supporte pas la lecture de vidéos.
+        </video>
+      </div>
+    </section>
+
+    <section class="letter-card">
+      <div class="letter-icon">💌</div>
+      <div class="letter-body">
+        <p>
+          Rakia, echna barcha hajet mahelhom maa bthna ou rani mch nedem ala ay lahdha echneha.
+          Rani nhbk ou toul hyeti bch nbka nhebk lekhr nfas.
+        </p>
+        <p>
+          Rak denyti lkol, rak nfas li ntnafs fih. Ghlot brcha marat maaak ama wlh mch khater nakrhekk...
+          kn jit nakrhek rani mnch nhawl nrajekkk. Mndi kn nti fi dnya.
+        </p>
+        <p>
+          Smhni ala kol chy ou rani nhbk brcha, ou nchlh nouslou nhakekou li nhlmou bih lkolll maa bathna.
+          Wlh flekhr malina ken bathnaaa.
+        </p>
+        <p class="signature">
+          Nhebk alkhrrr ya 9albi ou ye rouhii ou yeeee omriiiiiiiiiiiiiiiiii ❤️<br />
+          <span>Wlh nhbk alkhrrrrrrrr, smahni sahbti.</span>
+        </p>
+      </div>
+
+      <div class="actions">
+        <button class="love-btn" id="loveBtn" type="button">
+          <span class="btn-heart">❤️</span> Nhebk Alkhr
+        </button>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>Forever yours ∞</p>
+    </footer>
+  </main>
+
+  <script>
+    const container = document.getElementById('heartsContainer');
+    const loveBtn = document.getElementById('loveBtn');
+
+    function createHeart(x, y, isBurst = false) {
+      const heart = document.createElement('span');
+      heart.className = isBurst ? 'floating-heart burst' : 'floating-heart';
+      heart.textContent = ['❤️', '💖', '🌹', '✨'][Math.floor(Math.random() * 4)];
+      heart.style.left = x + 'px';
+      heart.style.top = y + 'px';
+      heart.style.fontSize = (isBurst ? Math.random() * 16 + 16 : Math.random() * 12 + 12) + 'px';
+      heart.style.animationDuration = (isBurst ? Math.random() * 1.2 + 1.5 : Math.random() * 4 + 5) + 's';
+      if (isBurst) {
+        heart.style.setProperty('--tx', (Math.random() - 0.5) * 220 + 'px');
+        heart.style.setProperty('--ty', -(Math.random() * 180 + 80) + 'px');
+      }
+      container.appendChild(heart);
+      setTimeout(() => heart.remove(), 6000);
+    }
+
+    // Gentle ambient hearts
+    setInterval(() => {
+      const x = Math.random() * window.innerWidth;
+      createHeart(x, window.innerHeight + 20, false);
+    }, 900);
+
+    // Burst on button click
+    loveBtn.addEventListener('click', (e) => {
+      const rect = loveBtn.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      for (let i = 0; i < 18; i++) {
+        createHeart(cx, cy, true);
+      }
+      loveBtn.classList.add('clicked');
+      loveBtn.innerHTML = '<span class="btn-heart">💖</span> Smahni ya 9albi ❤️';
+      setTimeout(() => loveBtn.classList.remove('clicked'), 400);
+    });
+  </script>
+</body>
+</html>
